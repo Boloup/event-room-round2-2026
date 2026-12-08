@@ -77,7 +77,13 @@ body { display: flex; justify-content: center; }
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 16px 15px max(54px, calc(42px + env(safe-area-inset-bottom)));
+  padding: max(16px, calc(10px + env(safe-area-inset-top))) 15px max(54px, calc(42px + env(safe-area-inset-bottom)));
+}
+
+/* Fill tall mobile / in-app WebView screens evenly on Slide 1 & Slide 2 */
+.slide:nth-child(1) .poster,
+.slide:nth-child(2) .poster {
+  justify-content: space-between;
 }
 
 .poster::after {

@@ -55,7 +55,11 @@
       <div class="r-cap"><b>${l1}</b><span>${l2}</span></div>
     </div>`;
 
-  const regHref = cfg.registerUrl || '#register-link';
+  const uidParam = new URLSearchParams(location.search).get('uid');
+  const baseRegHref = cfg.registerUrl || '#register-link';
+  const regHref = (uidParam && baseRegHref.startsWith('http'))
+    ? baseRegHref + (baseRegHref.includes('?') ? '&' : '?') + 'uid=' + encodeURIComponent(uidParam)
+    : baseRegHref;
 
   /* -------- SLIDE 1: COVER -------- */
   const slide1 = `
@@ -381,6 +385,15 @@
 
   document.querySelectorAll('[data-go]').forEach(el => {
     el.addEventListener('click', () => go(Number(el.dataset.go)));
+  });
+
+  document.querySelectorAll('.cta-primary').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (!href || href.startsWith('#')) return;
+      e.preventDefault();
+      window.location.href = href;
+    });
   });
 
   const openModal = () => modal.classList.add('open');

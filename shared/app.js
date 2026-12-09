@@ -388,6 +388,23 @@
   });
 
   document.querySelectorAll('.cta-primary').forEach(a => {
+    let startX = 0, startY = 0;
+    a.addEventListener('touchstart', e => {
+      if (e.touches && e.touches[0]) {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    a.addEventListener('touchend', e => {
+      const href = a.getAttribute('href');
+      if (!href || href.startsWith('#') || !e.changedTouches || !e.changedTouches[0]) return;
+      const dx = Math.abs(e.changedTouches[0].clientX - startX);
+      const dy = Math.abs(e.changedTouches[0].clientY - startY);
+      if (dx < 12 && dy < 12) {
+        e.preventDefault();
+        window.location.href = href;
+      }
+    }, { passive: false });
     a.addEventListener('click', e => {
       const href = a.getAttribute('href');
       if (!href || href.startsWith('#')) return;
